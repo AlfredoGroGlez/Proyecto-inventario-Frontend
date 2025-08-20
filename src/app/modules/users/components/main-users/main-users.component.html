@@ -1,0 +1,25 @@
+<div class="card card-height">
+    <div class="card-header">
+        <div class="row justify-content-center">
+            <div class="col-auto">
+                <div class="page-title">
+                    <h2>
+                        <i class="fa-users fas icon-title"></i> Usuarios
+                    </h2>
+                    <div class="title-line"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-end">
+            <div class="col-auto">
+                <button class="btn btn-secondary" (click)="openModal()">Nuevo usuario</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <app-list-users (IdActionOutput)="actionGrid($event.data)"></app-list-users>
+            <app-form-users [(visibleModalInput)]="visibleModal"></app-form-users>
+        </div>
+    </div>
+</div>

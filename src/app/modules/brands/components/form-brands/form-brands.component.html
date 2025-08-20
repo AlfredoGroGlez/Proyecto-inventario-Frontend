@@ -1,0 +1,47 @@
+@if (visibleModalInput()) {
+<div class="modal d-block" tabindex="-1" style="background: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-lx modal-dialog-centered w-100 mx-2 mx-sm-auto" role="document">
+        <div class="modal-content shadow rounded-2">
+
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-tags icon-title"></i> Marca</h5>
+                <button type="button" class="close" (click)="closeModal()">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form [formGroup]="formBrands" (ngSubmit)="save();">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12">
+                            <div class="form-group">
+                                <label for="">Nombre <strong class="required">*</strong></label>
+                                <input type="text" class="form-control" placeholder="Nombre completo"
+                                    formControlName="brand_name">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12">
+                            <div class="form-group">
+                                <label for="">Descripción</label>
+                                <input type="text" class="form-control" placeholder="Descripción"
+                                    formControlName="brand_description">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save me-1"></i> Guardar
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="closeModal()">
+                        <i class="fas fa-times me-1"></i> Cancelar
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+}

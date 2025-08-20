@@ -1,0 +1,33 @@
+<mat-form-field appearance="outline" class="w-full mb-4">
+    <mat-label>Buscar</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Escribe para filtrar" />
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" matSort class="table table-striped table-hover table-bordered w-full">
+    <!-- Generar columnas dinámicamente -->
+    <ng-container *ngFor="let column of columns" [matColumnDef]="column.field">
+        <th mat-header-cell *matHeaderCellDef [mat-sort-header]="!column.isAction ? column.field : ''">
+            {{ column.label }}
+        </th>
+
+        <td mat-cell *matCellDef="let element">
+            <ng-container *ngIf="!column.isAction; else actionTemplate">
+                {{ element[column.field] }}
+            </ng-container>
+            <ng-template #actionTemplate>
+                <ng-container *ngFor="let action of actions">
+                    <button type="button" [title]="action.tooltip" (click)="emitAction(action.event, element.id)"
+                        class="btn btn-icon btn-bg-light btn-active-color-primary">
+                        <i class="fas {{ action.icon }} {{action.color}}"></i>
+                    </button>
+                </ng-container>
+            </ng-template>
+        </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table>
+
+<mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>

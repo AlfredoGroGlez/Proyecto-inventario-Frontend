@@ -1,0 +1,7 @@
+export class Brand {
+    id: number = 0;
+    name: string = "";
+    description: string = "";
+    country: string = "";
+    is_active: boolean = false;
+}

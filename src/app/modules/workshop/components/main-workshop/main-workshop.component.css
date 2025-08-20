@@ -1,0 +1,36 @@
+    .product-card {
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        background-color: #fff;
+    }
+
+    .product-image {
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    .full-width {
+        width: 100%;
+    }
+
+    /* .autocomplete-panel {
+        max-height: 300px;
+        overflow-y: auto;
+    } */
+
+    .autocomplete-panel {
+        background-color: white;
+        color: black;
+        /* opcional, asegura buen contraste */
+        max-height: 300px;
+        overflow-y: auto;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        /* opcional: sombra ligera */
+    }
+
+    .autocomplete-panel .mat-option.mat-active {
+        background-color: #f0f0f0;
+        /* gris clarito al seleccionar */
+        color: black;
+    }

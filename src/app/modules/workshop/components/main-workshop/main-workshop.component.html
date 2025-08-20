@@ -1,0 +1,90 @@
+<div class="card card-height">
+    <div class="card-header">
+
+        <div class="row justify-content-center">
+            <div class="col-auto">
+                <div class="page-title">
+                    <h2>
+                        <i class="fas fa-wrench icon-title"></i> Productos para instalación
+                    </h2>
+                    <div class="title-line"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="container py-4">
+            <div class="row mb-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="input-group">
+
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Buscar producto</mat-label>
+                            <input type="text" matInput [formControl]="productCtrl" [matAutocomplete]="auto"
+                                (keydown.enter)="onEnterKey()" />
+                            <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySelected"
+                                panelClass="autocomplete-panel">
+                                @for (product of filteredProducts; track $index) {
+                                <mat-option [value]="product" (onSelectionChange)="onProductSelected(product)">
+                                    {{ product.code }} - - {{ product.description }}
+                                </mat-option>
+                                }
+                            </mat-autocomplete>
+                        </mat-form-field>
+
+                    </div>
+                </div>
+            </div>
+
+            @if (product.id) {
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="product-card row no-gutters">
+                        <div class="col-md-5 text-center">
+                            <img src="https://sp-accesorios.com/cdn/shop/collections/AMORTIGUADORES.jpg?v=1687374711&width=700"
+                                alt="Producto" class="product-image">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="p-3">
+                                <h3> {{product.description}} </h3>
+                                <p class="text-muted">Código de barras: {{product.barcode}}</p>
+                                <p class="text-muted">Clave: {{product.code}} </p>
+                                <p>{{product.notes}}</p>
+                                <p><strong>Precio: </strong>{{ product.products_prices.sale_price |
+                                    currency:'':'symbol':'1.2-2' }}</p>
+                                <p><strong>Stock:</strong> Disponible</p>
+                                <p><strong>Cantidad: </strong></p>
+                                <input class="form-control" type="number" value="1" min="1" [formControl]="numItems">
+                            </div>
+
+                            <div class="row p-3">
+                                <div class="col-12 col-sm-9 col-md-9 col-lg-9 col-xl-9">
+                                    <div class="progress my-3">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                            role="progressbar" [style.width.%]="progress"
+                                            [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
+                                            <!-- {{ progress | number:'1.0-0' }}% -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                                    <button class="btn btn-danger" (click)="stopTimer()">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            }
+
+            <br>
+        </div>
+
+        <div class="card-body">
+            <app-list-workshop></app-list-workshop>
+        </div>
+    </div>
+</div>

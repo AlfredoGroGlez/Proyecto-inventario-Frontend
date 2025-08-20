@@ -1,1 +1,70 @@
-/* You can add global styles to this file, and also import other style files */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.page-title h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icon-title {
+    color: #3498db;
+}
+
+.title-line {
+    height: 4px;
+    background-color: #3498db;
+    margin: 0.5rem auto 0;
+    border-radius: 4px;
+}
+
+.required {
+    color: #FF0000 !important;
+}
+
+/* Notificaciones toast */
+
+.toast-success {
+    background-color: #51a351 !important;
+}
+
+.toast-error {
+    background-color: #bd362f !important;
+}
+
+.toast-info {
+    background-color: #2f96b4 !important;
+}
+
+.toast-warning {
+    background-color: #f89406 !important;
+}
+
+.toast-title {
+    font-weight: 500
+}
+
+/* Notificaciones toast */
+
+/* Formularios */
+
+select:disabled {
+    background: #FFFFFF;
+}
+
+/* Formularios */

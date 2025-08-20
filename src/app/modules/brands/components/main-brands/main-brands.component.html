@@ -1,0 +1,34 @@
+<div class="card card-height">
+    <div class="card-header">
+
+        <div class="row justify-content-center">
+            <div class="col-auto">
+                <div class="page-title">
+                    <h2>
+                        <i class="fas fa-tags icon-title"></i> Marcas
+                    </h2>
+                    <div class="title-line"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-end">
+            <div class="col-auto">
+                <button class="btn btn-secondary" (click)="openModal()"><i class="fas fa-plus"></i> Nueva marca</button>
+            </div>
+
+            <div class="col-auto">
+                <button class="btn btn-info"><i class="fas fa-sync"></i> Recargar</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <app-list-brands [newBrandSignal]="newBrand" [updateBrandSignal]="updateBrand"
+                [deleteBrandSignal]="idDelete" (idEdit)="edit($event)"
+                (idDelete)="this.delete($event)"></app-list-brands>
+
+            <app-form-brands [(visibleModalInput)]="visibleModal" [brand]="brand"
+                (brandOutput)="insertBrand($event)"></app-form-brands>
+        </div>
+    </div>
+</div>
